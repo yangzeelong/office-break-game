@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="一款适合短暂休息时玩的轻量浏览器小游戏。">
+  <title>工位小岛 · 休息一下</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">TINY BREAK GAME <span id="version">v1.0.0</span></p>
+        <h1>工位小岛 <span>☁️</span></h1>
+        <p class="subtitle">花几十秒照料小岛，随时暂停，进度自动保存。</p>
+      </div>
+      <button id="pauseBtn" class="quiet-button" aria-pressed="false">暂停</button>
+    </header>
+    <section class="stats" aria-label="小岛状态">
+      <div class="stat"><span>🌱 岛屿等级</span><strong id="level">1</strong></div>
+      <div class="stat"><span>✨ 活力值</span><strong id="energy">30 / 30</strong></div>
+      <div class="stat"><span>🪙 贝壳</span><strong id="coins">0</strong></div>
+      <div class="stat"><span>🌼 繁荣度</span><strong id="prosperity">0</strong></div>
+    </section>
+    <section class="island-card">
+      <div class="island-sky">
+        <span class="sun">☀️</span><span class="cloud cloud-a">☁️</span><span class="cloud cloud-b">☁️</span>
+        <div class="island">
+          <div class="tree tree-a">🌳</div><div class="tree tree-b">🌴</div>
+          <div class="house">🏡</div><div class="flower flower-a">🌷</div><div class="flower flower-b">🌻</div>
+          <div class="pond">💧</div>
+        </div>
+      </div>
+      <div class="island-caption">
+        <div><strong id="islandName">一号小岛</strong><p id="statusText">海风刚刚好，来种点东西吧。</p></div>
+        <span class="weather" id="weather">🌤️ 晴朗</span>
+      </div>
+      <div class="progress-track"><div id="xpBar" class="progress-fill"></div></div>
+      <p class="progress-label"><span>升级进度</span><span id="xpText">0 / 50</span></p>
+    </section>
+    <section class="actions-card">
+      <div class="section-heading"><div><h2>今天做点什么？</h2><p>每次行动只需一点点时间</p></div><span class="tiny-tag">离开也会安心保存</span></div>
+      <div class="action-grid">
+        <button class="action" data-action="plant"><span>🌱</span><b>种一棵树</b><small>消耗 5 活力 · +8 繁荣</small></button>
+        <button class="action" data-action="fish"><span>🎣</span><b>海边钓鱼</b><small>消耗 4 活力 · 获得贝壳</small></button>
+        <button class="action" data-action="clean"><span>🧹</span><b>清理海滩</b><small>消耗 3 活力 · +5 繁荣</small></button>
+        <button class="action" data-action="rest"><span>🍵</span><b>喝茶休息</b><small>恢复 12 活力</small></button>
+      </div>
+      <p id="message" class="message" role="status" aria-live="polite">小岛正在等你。</p>
+    </section>
+    <footer><span>本地自动存档 · 无音效 · 不需要联网</span><button id="resetBtn" class="text-button">重置存档</button></footer>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

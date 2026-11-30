@@ -1,0 +1,1 @@
+{"name":"今日心情 · 给自己一点温柔","short_name":"今日心情","description":"每天花一点时间，认真照顾自己的心情。","lang":"zh-CN","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#f6f1e9","theme_color":"#f6f1e9","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}

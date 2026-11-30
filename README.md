@@ -59,3 +59,10 @@ git push origin main --tags
 ```
 
 建议提交信息采用 Conventional Commits：`feat:`、`fix:`、`docs:`、`test:`、`chore:`。
+
+
+## 今日心情
+
+新增独立的心情日记 PWA，位于 [mood-diary/](./mood-diary/)。部署后可从以下地址访问：
+
+https://yangzeelong.github.io/office-break-game/mood-diary/

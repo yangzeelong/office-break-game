@@ -1,0 +1,12 @@
+# Changelog
+
+All notable changes to this project are documented here.
+
+## [1.0.0] - 2026--30
+### Added
+- First playable release of Office Break Island.
+- Short-session actions: plant, fish, clean and rest.
+- Energy, coins, prosperity, experience and level progression.
+- Local autosave, pause/resume and reset confirmation.
+- Node.js unit tests and GitHub Actions CI.
+- GitHub Pages deployment workflow.

@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## [1.0.0] - 2026--30
+## [1.0.0] - 2026-11-30
 ### Added
 - First playable release of Office Break Island.
 - Short-session actions: plant, fish, clean and rest.

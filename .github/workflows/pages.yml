@@ -19,6 +19,10 @@ jobs:
         with:
           node-version: 20
       - run: npm run ci
+      - name: Include mood diary PWA
+        run: |
+          mkdir -p dist/mood-diary
+          cp -R mood-diary/. dist/mood-diary/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/

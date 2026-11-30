@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f1e9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="今日心情">
+<meta name="description" content="每天花一点时间，认真照顾自己的心情。">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.svg"><link rel="stylesheet" href="./styles.css">
+<title>今日心情 · 给自己一点温柔</title></head>
+<body><div class="app-shell">
+<header class="topbar"><div class="brand-mark">☁</div><div><div class="brand-name">今日心情</div><div class="brand-sub">给自己一点温柔</div></div><button class="icon-btn" id="settingsBtn" aria-label="设置">⚙</button></header>
+<main>
+<section class="hero panel"><div class="eyebrow" id="todayLabel"></div><h1>今天过得<br><em>怎么样？</em></h1><p class="hero-copy">不必隐藏自己的情绪。<br>在这里，你可以诚实地做自己。</p><div class="hero-art" aria-hidden="true"><span class="sun">☼</span><span class="cloud c1">☁</span><span class="cloud c2">☁</span><span class="tiny-star">✦</span></div></section>
+<section class="section-block"><div class="section-heading"><div><span class="step">01 / CHECK IN</span><h2>此刻的心情</h2></div><span class="muted small">选一个最接近的</span></div><div class="mood-grid" id="moodGrid"><button class="mood-option" data-mood="great"><span>😄</span><b>开心</b></button><button class="mood-option" data-mood="good"><span>😊</span><b>不错</b></button><button class="mood-option" data-mood="okay"><span>😐</span><b>一般</b></button><button class="mood-option" data-mood="low"><span>😔</span><b>低落</b></button><button class="mood-option" data-mood="rough"><span>😣</span><b>难过</b></button></div></section>
+<section class="section-block journal-block"><div class="section-heading"><div><span class="step">02 / JOURNAL</span><h2>写下今天</h2></div><span class="muted small">只写给自己看</span></div><textarea id="noteInput" maxlength="2000" placeholder="今天发生了什么？有什么想说的？哪怕只写一句也很好……"></textarea><div class="textarea-foot"><span id="saveHint">你的记录只保存在这台设备上</span><span id="charCount">0 / 2000</span></div></section>
+<section class="quote-card" id="quoteCard"><div class="quote-top"><span>✦ &nbsp; 留给你的一句话</span><span class="quote-spark">✧</span></div><p id="quoteText">无论今天是什么样子，都值得被温柔对待。</p><div class="quote-foot" id="quoteFoot">慢慢来，今天也辛苦了。</div></section>
+<button class="primary-btn" id="saveBtn">保存今天的心情 <span>↗</span></button><div class="save-status" id="saveStatus" role="status"></div>
+<section class="section-block history-section" id="history"><div class="section-heading"><div><span class="step">03 / LOOK BACK</span><h2>最近的日子</h2></div><button class="text-btn" id="allHistoryBtn">查看全部 →</button></div><div class="week-strip" id="weekStrip"></div><div class="history-list" id="recentList"></div></section>
+<section class="section-block stats-section" id="stats-section"><div class="section-heading"><div><span class="step">04 / LITTLE BY LITTLE</span><h2>心情小记</h2></div><span class="muted small" id="monthLabel"></span></div><div class="stats-card"><div class="stat-main"><div><span class="muted small">本月记录</span><div class="stat-number" id="monthCount">0 <small>天</small></div></div><div class="stat-emoji" id="monthMood">🌱</div></div><div class="mood-bars" id="moodBars"></div><p class="stats-note" id="statsNote">每一次记录，都是在认真照顾自己。</p></div></section>
+<footer>愿你不论晴天雨天，都能好好拥抱自己。<span>♡</span></footer></main>
+<nav class="bottom-nav" aria-label="主导航"><button class="nav-item active" data-target="top"><span>⌂</span><small>记录</small></button><button class="nav-item" data-target="history"><span>▦</span><small>日记</small></button><button class="nav-item" data-target="stats"><span>♡</span><small>心情</small></button></nav></div>
+<dialog id="historyDialog" class="modal"><div class="modal-head"><div><span class="step">YOUR JOURNAL</span><h2>心情日记</h2></div><button class="icon-btn close-dialog" aria-label="关闭">×</button></div><div id="historyFull" class="history-full"></div></dialog>
+<dialog id="settingsDialog" class="modal"><div class="modal-head"><div><span class="step">A LITTLE CARE</span><h2>设置</h2></div><button class="icon-btn close-dialog" aria-label="关闭">×</button></div>
+<div class="setting-row"><div><b>每日记录提醒</b><p>设置一个你愿意停下来照顾自己的时间</p></div><input type="time" id="reminderTime" value="21:30"></div><button class="secondary-btn full" id="reminderBtn">保存提醒设置</button>
+<p class="setting-tip">提示：网页应用不能像原生 App 一样在完全关闭时自行定时弹出通知。当前版本会在你打开应用时检查提醒；iOS 后台推送需要额外配置服务端。</p>
+<div class="setting-divider"></div><div class="setting-actions"><div><b>备份你的日记</b><p>导出为 JSON 文件，换设备时可以恢复</p></div><button class="outline-btn" id="exportBtn">导出备份</button></div>
+<div class="setting-actions"><div><b>恢复日记备份</b><p>导入之前导出的 JSON 文件</p></div><button class="outline-btn" id="importBtn">导入备份</button><input type="file" id="importFile" accept="application/json" hidden></div>
+<div class="setting-divider"></div><p class="privacy-note">🔒 心情记录保存在当前设备浏览器的本地存储中，不会自动上传。清除浏览器数据可能导致记录丢失，请定期备份。</p></dialog><div class="toast" id="toast" role="status"></div><script src="./app.js"></script></body></html>

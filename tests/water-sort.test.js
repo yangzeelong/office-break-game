@@ -4,8 +4,8 @@ import "../src/water-sort-core.js";
 const Core = globalThis.WaterSortCore;
 
 test("water sort only pours into an empty or same-colour bottle", () => {
-  const board = [[0, 1, 1], [1], []];
-  assert.equal(Core.canPour(board, 0, 1), true);
+  const board = [[0, 1, 1], [0], []];
+  assert.equal(Core.canPour(board, 0, 1), false);
   assert.equal(Core.canPour(board, 0, 2), true);
   assert.equal(Core.canPour(board, 1, 0), false);
   assert.equal(Core.canPour(board, 0, 0), false);

@@ -198,6 +198,7 @@ let mineFlags = 0;
 let mineSeconds = 0;
 let mineTimer = null;
 let mineFlagMode = false;
+let mineLongPressConsumedIndex = -1;
 
 function stopMineTimer() {
   if (mineTimer !== null) clearInterval(mineTimer);
@@ -218,6 +219,7 @@ function formatMineTime(seconds) {
   return mm + ":" + ss;
 }
 function startMinesweeper() {
+  gameFinished = false;
   stopMineTimer();
   const level = MINE_LEVELS[mineLevel];
   mineBoard = [];
@@ -266,7 +268,23 @@ function renderMinesweeper() {
   $("mineFace").addEventListener("click", startMinesweeper);
   $("gameBoard").querySelectorAll("[data-mine-cell]").forEach(button => {
     const index = Number(button.dataset.mineCell);
-    button.addEventListener("click", () => handleMineClick(index));
+    let holdTimer = null;
+    button.addEventListener("touchstart", () => {
+      mineLongPressConsumedIndex = -1;
+      holdTimer = setTimeout(() => {
+        mineLongPressConsumedIndex = index;
+        handleMineFlag(index);
+        setTimeout(() => { if (mineLongPressConsumedIndex === index) mineLongPressConsumedIndex = -1; }, 700);
+      }, 450);
+    }, { passive: true });
+    const cancelHold = () => { if (holdTimer !== null) clearTimeout(holdTimer); holdTimer = null; };
+    button.addEventListener("touchend", cancelHold, { passive: true });
+    button.addEventListener("touchcancel", cancelHold, { passive: true });
+    button.addEventListener("touchmove", cancelHold, { passive: true });
+    button.addEventListener("click", () => {
+      if (mineLongPressConsumedIndex === index) { mineLongPressConsumedIndex = -1; return; }
+      handleMineClick(index);
+    });
     button.addEventListener("contextmenu", event => { event.preventDefault(); handleMineFlag(index); });
   });
 }

@@ -181,7 +181,11 @@ document.addEventListener("keydown",event=>{
   if(keys[event.key]){event.preventDefault();move2048(keys[event.key]);}
 });
 $("gameOverlay").addEventListener("click",event=>{if(event.target===$("gameOverlay"))closeGame();});
-$("version").textContent="v0.1.0";
+// Keep browser selection and native context menus out of the game surface.
+$("gameOverlay").addEventListener("contextmenu", event => event.preventDefault());
+$("gameOverlay").addEventListener("selectstart", event => event.preventDefault());
+$("gameOverlay").addEventListener("dragstart", event => event.preventDefault());
+$("version").textContent="v0.1.1";
 renderStats();
 
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.1] - 2026-12-01
+
+### Fixed
+- Disabled browser context menus, text selection, drag selection, and touch callouts inside the game overlay while preserving Minesweeper right-click and long-press flagging.
+
+
 ## [0.1.0] - 2026-12-01
 
 ### Added

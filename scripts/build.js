@@ -1,0 +1,13 @@
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+const root = process.cwd();
+const out = resolve(root, "dist");
+const pkg = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"));
+await rm(out, { recursive: true, force: true });
+await mkdir(out, { recursive: true });
+for (const file of ["index.html", "style.css"]) await cp(resolve(root, file), resolve(out, file));
+await cp(resolve(root, "src"), resolve(out, "src"), { recursive: true });
+const htmlPath = resolve(out, "index.html");
+const html = await readFile(htmlPath, "utf8");
+await writeFile(htmlPath, html.replace('<html lang="zh-CN">', `<html lang="zh-CN" data-version="${pkg.version}">`));
+console.log(`Built version ${pkg.version} into dist/`);

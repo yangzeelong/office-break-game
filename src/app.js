@@ -73,7 +73,7 @@ function startGame(){
   $("gameControls").innerHTML="";
   if(currentGame==="2048")start2048();
   if(currentGame==="sudoku")startSudoku();
-  if(currentGame==="nonogram")startNonogram();
+  if(currentGame==="nonogram")startNonogram();\n  if(currentGame==="minesweeper")startMinesweeper();
 }
 function start2048(){
   $("gameEyebrow").textContent="NUMBER MERGE";$("gameTitle").textContent="数字合合乐";
@@ -180,5 +180,129 @@ document.addEventListener("keydown",event=>{
   if(keys[event.key]){event.preventDefault();move2048(keys[event.key]);}
 });
 $("gameOverlay").addEventListener("click",event=>{if(event.target===$("gameOverlay"))closeGame();});
-$("version").textContent="v2.0.1";
+$("version").textContent="v0.1.0";
 renderStats();
+
+
+// Minesweeper interaction and timing.
+const MINE_LEVELS = {
+  easy: { label: "初级", rows: 9, cols: 9, mines: 10 },
+  medium: { label: "中级", rows: 12, cols: 12, mines: 20 },
+  hard: { label: "高级", rows: 16, cols: 16, mines: 40 }
+};
+let mineLevel = "easy";
+let mineBoard = [];
+let mineFirstClick = true;
+let mineFlags = 0;
+let mineSeconds = 0;
+let mineTimer = null;
+let mineFlagMode = false;
+
+function stopMineTimer() {
+  if (mineTimer !== null) clearInterval(mineTimer);
+  mineTimer = null;
+}
+function startMineTimer() {
+  if (mineTimer !== null) return;
+  mineTimer = setInterval(() => {
+    if (!currentGame || currentGame !== "minesweeper" || gameFinished) { stopMineTimer(); return; }
+    mineSeconds += 1;
+    const timer = $("mineTimer");
+    if (timer) timer.textContent = formatMineTime(mineSeconds);
+  }, 1000);
+}
+function formatMineTime(seconds) {
+  const mm = Math.floor(seconds / 60).toString().padStart(2, "0");
+  const ss = (seconds % 60).toString().padStart(2, "0");
+  return mm + ":" + ss;
+}
+function startMinesweeper() {
+  stopMineTimer();
+  const level = MINE_LEVELS[mineLevel];
+  mineBoard = [];
+  mineFirstClick = true;
+  mineFlags = 0;
+  mineSeconds = 0;
+  mineFlagMode = false;
+  $("gameEyebrow").textContent = "MINESWEEPER";
+  $("gameTitle").textContent = "轻松扫雷";
+  $("gameInstructions").textContent = "点按翻开格子，长按或右键插旗。第一次点击一定安全；手机也可以切换插旗模式。";
+  renderMinesweeper();
+  $("gameControls").innerHTML =
+    '<div class="mine-difficulties">' +
+      Object.entries(MINE_LEVELS).map(([key, value]) =>
+        '<button class="control-button ' + (key === mineLevel ? 'active' : '') + '" data-mine-level="' + key + '">' + value.label + '</button>'
+      ).join("") +
+    '</div><button class="control-button mine-flag-toggle" id="mineFlagMode">⚑ 插旗模式：关</button>';
+  $("gameControls").querySelectorAll("[data-mine-level]").forEach(button => {
+    button.addEventListener("click", () => { mineLevel = button.dataset.mineLevel; startMinesweeper(); });
+  });
+  $("mineFlagMode").addEventListener("click", () => {
+    mineFlagMode = !mineFlagMode;
+    $("mineFlagMode").classList.toggle("active", mineFlagMode);
+    $("mineFlagMode").textContent = "⚑ 插旗模式：" + (mineFlagMode ? "开" : "关");
+  });
+  say("先选一个格子开始吧！第一次点击会自动避开地雷。");
+}
+function renderMinesweeper() {
+  const level = MINE_LEVELS[mineLevel];
+  const remaining = level.mines - mineFlags;
+  const cells = mineBoard.length ? mineBoard : Array(level.rows * level.cols).fill(null);
+  $("gameBoard").innerHTML =
+    '<div class="mine-status"><span class="mine-counter">🚩 <b id="mineRemaining">' + remaining + '</b></span>' +
+    '<button class="mine-face" id="mineRestart" aria-label="重新开始">🙂</button>' +
+    '<span class="mine-clock">⏱ <b id="mineTimer">' + formatMineTime(mineSeconds) + '</b></span></div>' +
+    '<div class="mine-grid ' + (mineLevel === "hard" ? "mine-grid-hard" : "") + '" style="--mine-cols:' + level.cols + '">' +
+    cells.map((cell, index) => {
+      if (!cell) return '<button class="mine-cell" data-mine-cell="' + index + '" aria-label="未揭开的格子"></button>';
+      let content = "";
+      if (cell.flagged) content = "🚩";
+      else if (cell.revealed && cell.mine) content = "💣";
+      else if (cell.revealed && cell.count) content = cell.count;
+      const classes = ["mine-cell", cell.revealed ? "revealed" : "", cell.mine && cell.revealed ? "mine-hit" : "", cell.revealed && cell.count ? "mine-num-" + cell.count : ""].filter(Boolean).join(" ");
+      return '<button class="' + classes + '" data-mine-cell="' + index + '" aria-label="' + (cell.revealed ? (cell.mine ? "地雷" : "已揭开 " + cell.count) : (cell.flagged ? "已插旗" : "未揭开的格子")) + '">' + content + '</button>';
+    }).join("") + '</div><div class="mine-footnote">左键翻开 · 右键插旗 · 手机可切换插旗模式</div>';
+  $("mineRestart").addEventListener("click", startMinesweeper);
+  $("gameBoard").querySelectorAll("[data-mine-cell]").forEach(button => {
+    const index = Number(button.dataset.mineCell);
+    button.addEventListener("click", () => handleMineClick(index));
+    button.addEventListener("contextmenu", event => { event.preventDefault(); handleMineFlag(index); });
+  });
+}
+function handleMineClick(index) {
+  if (gameFinished) return;
+  if (mineFlagMode) { handleMineFlag(index); return; }
+  if (mineFirstClick) {
+    const level = MINE_LEVELS[mineLevel];
+    mineBoard = MinesweeperCore.createMinefield(level.rows, level.cols, level.mines, index);
+    mineFirstClick = false;
+    startMineTimer();
+  }
+  const result = MinesweeperCore.revealCell(mineBoard, index, MINE_LEVELS[mineLevel].rows, MINE_LEVELS[mineLevel].cols);
+  mineBoard = result.board;
+  if (result.exploded) {
+    gameFinished = true;
+    stopMineTimer();
+    mineBoard.forEach(cell => { if (cell.mine) cell.revealed = true; });
+    renderMinesweeper();
+    $("mineFace").textContent = "😵";
+    say("哎呀，踩到地雷啦！没关系，再来一局。");
+    return;
+  }
+  renderMinesweeper();
+  if (MinesweeperCore.isWon(mineBoard)) {
+    gameFinished = true;
+    stopMineTimer();
+    countSolved();
+    $("mineFace").textContent = "😎";
+  }
+}
+function handleMineFlag(index) {
+  if (gameFinished || mineFirstClick) { say("先翻开一个安全格子，再开始插旗吧。"); return; }
+  const cell = mineBoard[index];
+  if (!cell || cell.revealed) return;
+  if (!cell.flagged && mineFlags >= MINE_LEVELS[mineLevel].mines) { say("旗子已经用完啦，先检查一下已标记的位置。"); return; }
+  mineBoard = MinesweeperCore.toggleFlag(mineBoard, index);
+  mineFlags += mineBoard[index].flagged ? 1 : -1;
+  renderMinesweeper();
+}

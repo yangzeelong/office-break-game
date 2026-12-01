@@ -1,19 +1,17 @@
 # Changelog
 
-## [2.0.0] - 2026-12-01
-
-### Changed
-- Replaced the idle island simulator with a cozy pixel-art puzzle arcade.
-- Added a game lobby with 2048, 4×4 mini Sudoku, and a 5×5 Nonogram.
-- Added keyboard and touch controls, hints, restart actions, daily challenge entry, and local records.
-- Preserved the mood diary PWA and GitHub Pages deployment workflow.
-
-## [1.1.0] - 2026-11-30
+## [0.1.0] - 2026-12-01
 
 ### Added
-- Added island decoration shop, collection inventory, placement controls, and five growth milestones.
-- Added save migration for existing island progress.
-- Added responsive cozy island interface and expanded game tests.
+- Added a Minesweeper game with easy, medium, and hard boards.
+- Added safe first-click generation, flood reveal, flagging, timer, and mobile flag mode.
+- Added touch-friendly feedback and clearer keyboard focus states.
 
-## [1.0.0]
-- Initial office-break island game with energy, island growth, and local save.
+### Changed
+- Set the project version to 0.1.0 while the arcade is in internal development.
+- Refined game controls and interaction feedback.
+- Kept the cozy puzzle arcade and mood diary PWA.
+
+## [0.0.1] - 2026-11-30
+- Internal prototype of the puzzle arcade with 2048, mini Sudoku, and Nonogram.
+- Preserved the mood diary PWA and GitHub Pages deployment workflow.

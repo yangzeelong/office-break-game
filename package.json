@@ -1,6 +1,6 @@
 {
   "name": "office-break-game",
-  "version": "2.0.1",
+  "version": "0.1.0",
   "private": false,
   "description": "A cozy pixel-art puzzle game arcade for short office breaks.",
   "type": "module",

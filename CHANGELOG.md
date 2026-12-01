@@ -1,21 +1,19 @@
 # Changelog
 
-All notable changes to this project are documented here.
+## [2.0.0] - 2026-12-01
 
-## [1.1.0] - 2026-12-01
-### Added
-- Cozy pastel pixel-inspired island presentation with responsive layout.
-- Island journey milestones and level-based progression labels.
-- Decoration shop with level unlocks, shell prices and ownership.
-- Personal decoration inventory with place/store interactions and a six-item island limit.
-- Save migration that preserves existing v1.0.0 progress while adding decoration collections.
-- Expanded unit tests for purchasing, unlocking, placement and legacy saves.
+### Changed
+- Replaced the idle island simulator with a cozy pixel-art puzzle arcade.
+- Added a game lobby with 2048, 4×4 mini Sudoku, and a 5×5 Nonogram.
+- Added keyboard and touch controls, hints, restart actions, daily challenge entry, and local records.
+- Preserved the mood diary PWA and GitHub Pages deployment workflow.
 
-## [1.0.0] - 2026-11-30
+## [1.1.0] - 2026-11-30
+
 ### Added
-- First playable release of Office Break Island.
-- Short-session actions: plant, fish, clean and rest.
-- Energy, coins, prosperity, experience and level progression.
-- Local autosave, pause/resume and reset confirmation.
-- Node.js unit tests and GitHub Actions CI.
-- GitHub Pages deployment workflow.
+- Added island decoration shop, collection inventory, placement controls, and five growth milestones.
+- Added save migration for existing island progress.
+- Added responsive cozy island interface and expanded game tests.
+
+## [1.0.0]
+- Initial office-break island game with energy, island growth, and local save.

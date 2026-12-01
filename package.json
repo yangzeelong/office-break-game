@@ -1,12 +1,12 @@
 {
   "name": "office-break-game",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "private": false,
-  "description": "A cozy island-growing browser game for short office breaks.",
+  "description": "A cozy pixel-art puzzle game arcade for short office breaks.",
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/game.js && node --check src/app.js",
+    "check": "node --check src/puzzles.js && node --check src/app.js",
     "build": "node scripts/build.js",
     "ci": "npm run check && npm test && npm run build"
   },

@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/puzzles.js && node --check src/app.js",
+    "check": "node --check src/puzzles.js && node --check src/minesweeper-core.js && node --check src/app.js",
     "build": "node scripts/build.js",
     "ci": "npm run check && npm test && npm run build"
   },

@@ -250,7 +250,7 @@ function renderMinesweeper() {
   const cells = mineBoard.length ? mineBoard : Array(level.rows * level.cols).fill(null);
   $("gameBoard").innerHTML =
     '<div class="mine-status"><span class="mine-counter">🚩 <b id="mineRemaining">' + remaining + '</b></span>' +
-    '<button class="mine-face" id="mineRestart" aria-label="重新开始">🙂</button>' +
+    '<button class="mine-face" id="mineFace" aria-label="重新开始">🙂</button>' +
     '<span class="mine-clock">⏱ <b id="mineTimer">' + formatMineTime(mineSeconds) + '</b></span></div>' +
     '<div class="mine-grid ' + (mineLevel === "hard" ? "mine-grid-hard" : "") + '" style="--mine-cols:' + level.cols + '">' +
     cells.map((cell, index) => {
@@ -262,7 +262,7 @@ function renderMinesweeper() {
       const classes = ["mine-cell", cell.revealed ? "revealed" : "", cell.mine && cell.revealed ? "mine-hit" : "", cell.revealed && cell.count ? "mine-num-" + cell.count : ""].filter(Boolean).join(" ");
       return '<button class="' + classes + '" data-mine-cell="' + index + '" aria-label="' + (cell.revealed ? (cell.mine ? "地雷" : "已揭开 " + cell.count) : (cell.flagged ? "已插旗" : "未揭开的格子")) + '">' + content + '</button>';
     }).join("") + '</div><div class="mine-footnote">左键翻开 · 右键插旗 · 手机可切换插旗模式</div>';
-  $("mineRestart").addEventListener("click", startMinesweeper);
+  $("mineFace").addEventListener("click", startMinesweeper);
   $("gameBoard").querySelectorAll("[data-mine-cell]").forEach(button => {
     const index = Number(button.dataset.mineCell);
     button.addEventListener("click", () => handleMineClick(index));
@@ -291,7 +291,6 @@ function handleMineClick(index) {
   }
   renderMinesweeper();
   if (MinesweeperCore.isWon(mineBoard)) {
-    gameFinished = true;
     stopMineTimer();
     countSolved();
     $("mineFace").textContent = "😎";

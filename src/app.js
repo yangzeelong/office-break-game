@@ -47,7 +47,7 @@ function renderStats(){
 let currentGame="",board2048=[],score2048=0,selectedCell=0,sudokuBoard=[],nonoBoard=[],touchStart=null,gameFinished=false;
 function say(message){$("gameMessage").textContent=message;}
 function openGame(name){
-  if(!["2048","sudoku","nonogram"].includes(name))return;
+  if(!["2048","sudoku","nonogram","minesweeper"].includes(name))return;
   currentGame=name;
   $("gameOverlay").hidden=false;
   $("gameOverlay").setAttribute("aria-hidden","false");

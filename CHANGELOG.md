@@ -1,0 +1,17 @@
+# Changelog
+
+## [0.1.0] - 2026-12-01
+
+### Added
+- Added a Minesweeper game with easy, medium, and hard boards.
+- Added safe first-click generation, flood reveal, flagging, timer, and mobile flag mode.
+- Added touch-friendly feedback and clearer keyboard focus states.
+
+### Changed
+- Set the project version to 0.1.0 while the arcade is in internal development.
+- Refined game controls and interaction feedback.
+- Kept the cozy puzzle arcade and mood diary PWA.
+
+## [0.0.1] - 2026-11-30
+- Internal prototype of the puzzle arcade with 2048, mini Sudoku, and Nonogram.
+- Preserved the mood diary PWA and GitHub Pages deployment workflow.

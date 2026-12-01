@@ -73,7 +73,8 @@ function startGame(){
   $("gameControls").innerHTML="";
   if(currentGame==="2048")start2048();
   if(currentGame==="sudoku")startSudoku();
-  if(currentGame==="nonogram")startNonogram();\n  if(currentGame==="minesweeper")startMinesweeper();
+  if(currentGame==="nonogram")startNonogram();
+  if(currentGame==="minesweeper")startMinesweeper();
 }
 function start2048(){
   $("gameEyebrow").textContent="NUMBER MERGE";$("gameTitle").textContent="数字合合乐";

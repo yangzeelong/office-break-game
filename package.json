@@ -1,16 +1,16 @@
 {
   "name": "office-break-game",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": false,
   "description": "A cozy pixel-art puzzle game arcade for short office breaks.",
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/puzzles.js && node --check src/minesweeper-core.js && node --check src/app.js",
+    "check": "node --check src/puzzles.js && node --check src/minesweeper-core.js && node --check src/water-sort-core.js && node --check src/app.js",
     "build": "node scripts/build.js",
     "ci": "npm run check && npm test && npm run build"
   },
   "engines": {
     "node": ">=20"
   }
-}
+}\n

@@ -47,7 +47,7 @@ function renderStats(){
 let currentGame="",board2048=[],score2048=0,selectedCell=0,sudokuBoard=[],nonoBoard=[],touchStart=null,gameFinished=false;
 function say(message){$("gameMessage").textContent=message;}
 function openGame(name){
-  if(!["2048","sudoku","nonogram","minesweeper"].includes(name))return;
+  if(!["2048","sudoku","nonogram","minesweeper","water-sort"].includes(name))return;
   currentGame=name;
   $("gameOverlay").hidden=false;
   $("gameOverlay").setAttribute("aria-hidden","false");
@@ -75,6 +75,7 @@ function startGame(){
   if(currentGame==="sudoku")startSudoku();
   if(currentGame==="nonogram")startNonogram();
   if(currentGame==="minesweeper")startMinesweeper();
+  if(currentGame==="water-sort")startWaterSort();
 }
 function start2048(){
   $("gameEyebrow").textContent="NUMBER MERGE";$("gameTitle").textContent="数字合合乐";
@@ -327,4 +328,99 @@ function handleMineFlag(index) {
   mineBoard = MinesweeperCore.toggleFlag(mineBoard, index);
   mineFlags += mineBoard[index].flagged ? 1 : -1;
   renderMinesweeper();
+}
+
+
+// Water Sort: tap a bottle, then tap a compatible destination.
+let waterLevel = 1;
+let waterBoard = [];
+let waterInitialBoard = [];
+let waterColors = [];
+let waterCapacity = 4;
+let waterSelected = -1;
+let waterMoves = 0;
+let waterUndo = [];
+
+function startWaterSort() {
+  gameFinished = false;
+  const puzzle = WaterSortCore.createPuzzle(waterLevel);
+  waterBoard = WaterSortCore.clone(puzzle.board);
+  waterInitialBoard = WaterSortCore.clone(puzzle.board);
+  waterColors = puzzle.colors;
+  waterCapacity = puzzle.capacity;
+  waterSelected = -1;
+  waterMoves = 0;
+  waterUndo = [];
+  $("gameEyebrow").textContent = "WATER SORT · LEVEL " + waterLevel;
+  $("gameTitle").textContent = "液体排序";
+  $("gameInstructions").textContent = "点击一个瓶子，再点击另一个瓶子倒入液体。只能倒入空瓶，或瓶口颜色相同的瓶子。";
+  renderWaterSort();
+  say("慢慢整理颜色，不着急，找到合适的顺序就好。");
+}
+function renderWaterSort() {
+  const completed = waterBoard.filter(b => b.length === waterCapacity).length;
+  $("gameBoard").innerHTML =
+    '<div class="water-status"><span>关卡 <b>' + waterLevel + '</b></span><span>倒水次数 <b>' + waterMoves + '</b></span><span>已整理 <b>' + completed + '/' + waterColors.length + '</b></span></div>' +
+    '<div class="water-bottles">' + waterBoard.map((bottle, index) =>
+      '<button class="water-bottle ' + (waterSelected === index ? 'selected' : '') + '" data-water-bottle="' + index + '" aria-label="第' + (index + 1) + '个瓶子，' + bottle.length + '层液体">' +
+        '<span class="water-neck"></span><span class="water-glass">' +
+          bottle.map(color => '<i class="water-layer" style="--liquid:' + waterColors[color].color + '"></i>').join("") +
+        '</span></button>'
+    ).join("") + '</div><div class="water-legend">' + waterColors.map(c => '<span><i style="--liquid:' + c.color + '"></i>' + c.name + '</span>').join("") + '</div>';
+  $("gameBoard").querySelectorAll("[data-water-bottle]").forEach(button =>
+    button.addEventListener("click", () => handleWaterBottle(Number(button.dataset.waterBottle))));
+  $("gameControls").innerHTML =
+    '<button class="control-button" id="waterUndo" ' + (waterUndo.length ? '' : 'disabled') + '>↶ 撤销一步</button>' +
+    '<button class="control-button" id="waterReset">重新开始</button>';
+  $("waterUndo").addEventListener("click", undoWaterMove);
+  $("waterReset").addEventListener("click", resetWaterSort);
+}
+function handleWaterBottle(index) {
+  if (gameFinished) return;
+  if (waterSelected < 0) {
+    if (!waterBoard[index].length) { say("这个瓶子是空的，先选一个有液体的瓶子吧。"); return; }
+    waterSelected = index; renderWaterSort(); return;
+  }
+  if (waterSelected === index) { waterSelected = -1; renderWaterSort(); return; }
+  if (WaterSortCore.canPour(waterBoard, waterSelected, index, waterCapacity)) {
+    waterUndo.push(WaterSortCore.clone(waterBoard));
+    const result = WaterSortCore.pour(waterBoard, waterSelected, index, waterCapacity);
+    waterBoard = result.board;
+    waterMoves += 1;
+    waterSelected = -1;
+    renderWaterSort();
+    if (WaterSortCore.isSolved(waterBoard, waterCapacity)) {
+      countSolved();
+      say("整理完成！所有颜色都回到自己的瓶子里啦 ✨");
+      $("gameControls").insertAdjacentHTML("beforeend", '<button class="control-button water-next" id="waterNext">下一关 →</button>');
+      $("waterNext").addEventListener("click", () => { waterLevel += 1; startWaterSort(); });
+    } else {
+      say("倒得不错！继续把相同颜色整理到一起。");
+    }
+    return;
+  }
+  if (waterBoard[index].length) {
+    waterSelected = index;
+    renderWaterSort();
+    say("已切换选择。只能倒进空瓶或瓶口颜色相同的瓶子。");
+  } else {
+    say("这个瓶子暂时无法接收液体哦。");
+  }
+}
+function undoWaterMove() {
+  if (!waterUndo.length || gameFinished) return;
+  waterBoard = waterUndo.pop();
+  waterMoves = Math.max(0, waterMoves - 1);
+  waterSelected = -1;
+  renderWaterSort();
+  say("已撤销上一步。");
+}
+function resetWaterSort() {
+  gameFinished = false;
+  waterBoard = WaterSortCore.clone(waterInitialBoard);
+  waterSelected = -1;
+  waterMoves = 0;
+  waterUndo = [];
+  renderWaterSort();
+  say("关卡已重置，再试一次吧。");
 }

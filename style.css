@@ -114,3 +114,31 @@ button:focus-visible,a:focus-visible{outline:3px solid #a7c394;outline-offset:3p
 /* Prevent native browser callouts and text selection while interacting with games. */
 .game-overlay,.game-overlay *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .game-overlay button{-webkit-touch-callout:none;touch-action:manipulation}
+
+
+/* Water Sort */
+.art-water{background:linear-gradient(145deg,#e7eff0,#e4eadb);display:grid;place-items:center;position:relative}
+.water-preview{display:flex;gap:12px;align-items:flex-end;transform:rotate(-7deg)}
+.water-preview i{display:block;width:27px;height:86px;border:3px solid #fffdf4;border-top:0;border-radius:5px 5px 13px 13px;background:linear-gradient(to top,var(--liquid) 0 25%,transparent 25% 100%);box-shadow:0 5px 12px #637b6b20}
+.water-preview i:nth-child(2){background:linear-gradient(to top,var(--liquid) 0 50%,transparent 50% 100%)}
+.water-preview i:nth-child(3){background:linear-gradient(to top,var(--liquid) 0 75%,transparent 75% 100%)}
+.water-preview i:nth-child(4){background:linear-gradient(to top,var(--liquid) 0 100%,transparent 100%)}
+.water-spark{position:absolute;right:34px;top:26px;color:#82a9a0;font-size:29px}
+.tag-water{background:#e2efec;color:#6d9990}
+.water-status{display:flex;justify-content:space-between;gap:8px;margin:0 auto 22px;max-width:440px;color:#8c9989;font-size:11px}
+.water-status b{color:#526b53;margin-left:4px;font-variant-numeric:tabular-nums}
+.water-bottles{display:flex;justify-content:center;align-items:flex-end;gap:clamp(9px,3vw,22px);flex-wrap:wrap;max-width:480px;margin:0 auto;min-height:190px;padding:8px 4px 12px}
+.water-bottle{position:relative;width:clamp(42px,10vw,54px);height:145px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:transform .18s}
+.water-bottle.selected{transform:translateY(-12px)}
+.water-neck{display:block;width:25px;height:14px;border:3px solid #b8cbb9;border-bottom:0;border-radius:5px 5px 0 0;background:#f7faf0;z-index:1}
+.water-glass{width:100%;height:119px;border:3px solid #b8cbb9;border-top:0;border-radius:3px 3px 13px 13px;background:#edf1e8a8;display:flex;flex-direction:column-reverse;overflow:hidden;box-shadow:inset 0 0 10px #718b7517,0 5px 10px #60755c12}
+.water-layer{display:block;flex:1 0 25%;width:100%;background:var(--liquid);border-top:1px solid #ffffff55;box-shadow:inset 0 -3px 4px #52644a18;animation:water-fill .2s ease-out}
+.water-bottle:focus-visible{outline:3px solid #a7c394;outline-offset:5px;border-radius:8px}
+.water-legend{display:flex;justify-content:center;gap:8px 14px;flex-wrap:wrap;margin:18px auto 0;color:#879486;font-size:10px}
+.water-legend span{display:flex;align-items:center;gap:5px}
+.water-legend i{width:9px;height:9px;border-radius:50%;background:var(--liquid)}
+#waterUndo:disabled{opacity:.45;cursor:not-allowed}
+.water-next{background:#e5efdf;border-color:#cbdcc4}
+@keyframes water-fill{from{opacity:.45;transform:scaleY(.7)}to{opacity:1;transform:scaleY(1)}}
+@media(max-width:520px){.water-bottles{gap:10px;min-height:170px}.water-bottle{height:132px;width:42px}.water-glass{height:108px}.water-status{font-size:10px}.water-legend{gap:7px 10px}}
+@media(prefers-reduced-motion:reduce){.water-layer{animation:none}}

@@ -1,4 +1,11 @@
-# Changelog\n\n## [0.1.2] - 2026-12-01\n\n### Added\n- Added Water Sort with progressive levels, pour validation, undo, and restart.\n- Added responsive bottle visuals for desktop and mobile.\n
+# Changelog
+
+## [0.1.2] - 2026-12-01
+
+### Added
+- Added Water Sort with progressive levels, pour validation, undo, and restart.
+- Added responsive bottle visuals for desktop and mobile.
+
 
 ## [0.1.1] - 2026-12-01
 

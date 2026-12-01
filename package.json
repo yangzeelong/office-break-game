@@ -1,8 +1,8 @@
 {
   "name": "office-break-game",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": false,
-  "description": "A tiny, pause-anytime browser game for short breaks.",
+  "description": "A cozy island-growing browser game for short office breaks.",
   "type": "module",
   "scripts": {
     "test": "node --test",

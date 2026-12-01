@@ -2,55 +2,76 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#111827">
-  <meta name="description" content="一款适合短暂休息时玩的轻量浏览器小游戏。">
-  <title>工位小岛 · 休息一下</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4ead5">
+  <meta name="description" content="在忙碌的间隙，经营一座属于自己的治愈系像素小岛。">
+  <title>工位小岛 · Office Break Island</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <div>
-        <p class="eyebrow">TINY BREAK GAME <span id="version">v1.0.0</span></p>
-        <h1>工位小岛 <span>☁️</span></h1>
-        <p class="subtitle">花几十秒照料小岛，随时暂停，进度自动保存。</p>
-      </div>
-      <button id="pauseBtn" class="quiet-button" aria-pressed="false">暂停</button>
+      <a class="brand" href="./" aria-label="工位小岛首页"><span class="brand-mark">🏝️</span><span><b>工位小岛</b><small>OFFICE BREAK ISLAND</small></span></a>
+      <div class="top-actions"><span class="save-state" id="saveState">● 已自动保存</span><button id="pauseBtn" class="icon-button" aria-pressed="false">Ⅱ 暂停</button></div>
     </header>
-    <section class="stats" aria-label="小岛状态">
-      <div class="stat"><span>🌱 岛屿等级</span><strong id="level">1</strong></div>
-      <div class="stat"><span>✨ 活力值</span><strong id="energy">30 / 30</strong></div>
-      <div class="stat"><span>🪙 贝壳</span><strong id="coins">0</strong></div>
-      <div class="stat"><span>🌼 繁荣度</span><strong id="prosperity">0</strong></div>
+
+    <section class="welcome-row">
+      <div><p class="eyebrow">A LITTLE PLACE TO BREATHE</p><h1>今天也来岛上<br><em>放松一会儿吧。</em></h1><p class="intro">不用着急，种下一点绿色，生活就会慢慢变好。</p></div>
+      <div class="weather-card"><span>☀️</span><div><b>海岛晴天</b><small>微风 · 适合散步</small></div></div>
     </section>
-    <section class="island-card">
-      <div class="island-sky">
-        <span class="sun">☀️</span><span class="cloud cloud-a">☁️</span><span class="cloud cloud-b">☁️</span>
-        <div class="island">
-          <div class="tree tree-a">🌳</div><div class="tree tree-b">🌴</div>
-          <div class="house">🏡</div><div class="flower flower-a">🌷</div><div class="flower flower-b">🌻</div>
-          <div class="pond">💧</div>
+
+    <section class="stats" aria-label="岛屿资源">
+      <div class="stat"><span>🌿 岛屿等级</span><b id="level">1</b><small id="stageName">初生小岛</small></div>
+      <div class="stat"><span>⚡ 今日活力</span><b id="energy">30/30</b><small>休息一下会恢复</small></div>
+      <div class="stat"><span>🐚 贝壳</span><b id="coins">0</b><small>装饰小岛的货币</small></div>
+      <div class="stat"><span>🌸 繁荣度</span><b id="prosperity">0</b><small>让小岛更有生气</small></div>
+    </section>
+
+    <section class="island-panel">
+      <div class="panel-heading"><div><p class="eyebrow">YOUR LITTLE PARADISE</p><h2 id="islandName">初生小岛</h2></div><span class="level-pill" id="levelPill">LV. 1</span></div>
+      <div class="island-scene" id="islandScene" aria-label="你的小岛">
+        <div class="sky-sun"></div><span class="pixel-cloud cloud-one">☁</span><span class="pixel-cloud cloud-two">☁</span>
+        <div class="sea sea-back"></div><div class="sea sea-front"></div>
+        <div class="island-ground"><div class="shore"></div><div class="grass"></div>
+          <span class="scene-object house-object">🏡</span><span class="scene-object tree-object tree-one">🌳</span><span class="scene-object tree-object tree-two">🌴</span>
+          <span class="scene-object pond-object">💧</span><span class="scene-object flower-object flower-one">🌼</span><span class="scene-object flower-object flower-two">🌷</span>
+          <div id="decorLayer" class="decor-layer" aria-label="已摆放装饰"></div>
         </div>
+        <div class="scene-birds">⌁　⌁</div>
       </div>
-      <div class="island-caption">
-        <div><strong id="islandName">一号小岛</strong><p id="statusText">海风刚刚好，来种点东西吧。</p></div>
-        <span class="weather" id="weather">🌤️ 晴朗</span>
-      </div>
-      <div class="progress-track"><div id="xpBar" class="progress-fill"></div></div>
-      <p class="progress-label"><span>升级进度</span><span id="xpText">0 / 50</span></p>
+      <div class="island-footer"><div><b id="islandMood">海风轻轻吹，今天也很适合慢下来。</b><small id="stageHint">继续照料小岛，解锁新的风景。</small></div><div class="xp-block"><div class="xp-label"><span>成长进度</span><b id="xpText">0 / 50</b></div><div class="xp-track"><div id="xpBar"></div></div></div></div>
     </section>
-    <section class="actions-card">
-      <div class="section-heading"><div><h2>今天做点什么？</h2><p>每次行动只需一点点时间</p></div><span class="tiny-tag">离开也会安心保存</span></div>
-      <div class="action-grid">
-        <button class="action" data-action="plant"><span>🌱</span><b>种一棵树</b><small>消耗 5 活力 · +8 繁荣</small></button>
-        <button class="action" data-action="fish"><span>🎣</span><b>海边钓鱼</b><small>消耗 4 活力 · 获得贝壳</small></button>
-        <button class="action" data-action="clean"><span>🧹</span><b>清理海滩</b><small>消耗 3 活力 · +5 繁荣</small></button>
-        <button class="action" data-action="rest"><span>🍵</span><b>喝茶休息</b><small>恢复 12 活力</small></button>
+
+    <section class="content-grid">
+      <div class="main-column">
+        <section class="card">
+          <div class="section-title"><div><p class="eyebrow">TINY DAILY ACTIONS</p><h2>照料小岛</h2></div><span class="soft-tag">一点点就很好</span></div>
+          <div class="action-grid">
+            <button class="action" data-action="plant"><span>🌱</span><b>种下树苗</b><small>活力 -5 · 繁荣 +8</small></button>
+            <button class="action" data-action="fish"><span>🎣</span><b>海边钓鱼</b><small>活力 -4 · 贝壳 +4</small></button>
+            <button class="action" data-action="clean"><span>🧹</span><b>清理海滩</b><small>活力 -3 · 繁荣 +5</small></button>
+            <button class="action" data-action="rest"><span>🍵</span><b>泡茶休息</b><small>恢复 12 点活力</small></button>
+          </div>
+          <p id="message" class="message" role="status" aria-live="polite">欢迎回来，小岛一直在这里。</p>
+        </section>
+        <section class="card shop-card">
+          <div class="section-title"><div><p class="eyebrow">MAKE IT YOURS</p><h2>海岛小商店</h2><p class="section-desc">买下喜欢的小物件，再把它摆到岛上吧。</p></div><span class="coin-tag">🐚 <b id="shopCoins">0</b></span></div>
+          <div id="shopGrid" class="shop-grid"></div>
+        </section>
       </div>
-      <p id="message" class="message" role="status" aria-live="polite">小岛正在等你。</p>
+      <aside class="side-column">
+        <section class="card collection-card">
+          <div class="section-title"><div><p class="eyebrow">YOUR COLLECTION</p><h2>我的装饰</h2></div><span class="count-tag" id="decorCount">0/0</span></div>
+          <p class="section-desc">选择拥有的装饰即可摆放或收起。</p>
+          <div id="inventory" class="inventory"></div>
+        </section>
+        <section class="card milestone-card">
+          <p class="eyebrow">ISLAND JOURNEY</p><h2>成长旅程</h2>
+          <div id="milestones" class="milestones"></div>
+        </section>
+      </aside>
     </section>
-    <footer><span>本地自动存档 · 无音效 · 不需要联网</span><button id="resetBtn" class="text-button">重置存档</button></footer>
+    <footer><span>♡ 进度保存在当前浏览器 · 随时暂停，不必赶进度</span><button id="resetBtn" class="text-button">重新开始</button><a href="mood-diary/" class="diary-link">去心情日记 ↗</a><span id="version">v1.1.0</span></footer>
   </main>
   <script type="module" src="src/app.js"></script>
 </body>
